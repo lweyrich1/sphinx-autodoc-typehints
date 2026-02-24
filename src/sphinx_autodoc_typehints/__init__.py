@@ -585,9 +585,22 @@ def _get_type_hint(
         else:
             result = {}
     except NameError as exc:
+        origin_parts: list[str] = []
+        if module_name := getattr(obj, "__module__", None):
+            origin_parts.append(f"module={module_name}")
+        try:
+            source_file = inspect.getsourcefile(obj)
+        except Exception:  # pragma: no cover
+            source_file = None
+        if source_file:
+            origin_parts.append(f"file={source_file}")
+
+        origin = f" ({', '.join(origin_parts)})" if origin_parts else ""
+
         _LOGGER.warning(
-            'Cannot resolve forward reference in type annotations of "%s": %s',
+            'Cannot resolve forward reference in type annotations of "%s"%s: %s',
             name,
+            origin,
             exc,
             type="sphinx_autodoc_typehints",
             subtype="forward_reference",

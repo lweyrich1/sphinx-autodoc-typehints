@@ -354,7 +354,11 @@ def function_with_escaped_default(x: str = "\b"):  # noqa: ANN201
 
 @warns(
     WarningInfo(
-        regexp="Cannot resolve forward reference in type annotations", type="sphinx_autodoc_typehints.forward_reference"
+        regexp=(
+            r"Cannot resolve forward reference in type annotations"
+            r".*\(module=.*test_integration.*file=.*test_integration\.py\)"
+        ),
+        type="sphinx_autodoc_typehints.forward_reference",
     )
 )
 @expected(
