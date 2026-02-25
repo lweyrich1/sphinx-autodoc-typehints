@@ -490,7 +490,8 @@ def test_format_annotation_type_alias_forward_ref() -> None:
 
 def test_format_annotation_type_alias_forward_ref_in_union() -> None:
     conf = create_autospec(Config, always_use_bars_union=True)
-    annotation = sat.MyTypeAliasForwardRef("_Operation") | list[sat.MyTypeAliasForwardRef("_Operation")]
+    annotation = sat.MyTypeAliasForwardRef("_Operation") | list[sat.MyTypeAliasForwardRef("_Operation")]  # type: ignore[invalid-type-form]
+
 
     assert format_annotation(annotation, conf) == r":py:data:`_Operation` | :py:class:`list`\ \[:py:data:`_Operation`]"
 
